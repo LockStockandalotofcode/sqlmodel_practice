@@ -26,3 +26,8 @@ with Session(engine) as session:
     statement = select(Hero).where(Hero.secret_name == "pedro")
     hero = session.exec(statement).first()
     print(hero)
+
+with Session(engine) as session:
+    user_id = input("Type the user ID: ")
+    hero = select(Hero).where(Hero.name == user_id).first()
+    print(hero)
